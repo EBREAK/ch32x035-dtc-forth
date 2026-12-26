@@ -1,0 +1,22 @@
+	DEFW IWDG_INIT, "IWDG-INIT"
+	li x14, IWDG_BASE
+	li x13, 0x5555
+	sh x13, R16_IWDG_CTLR(x14)
+1:
+	lhu x13, R16_IWDG_STATR(x14)
+	andi x13, x13, IWDG_RVU
+	bnez x13, 1b
+	li x13, 0xFFF
+	sh x13, R16_IWDG_RLDR(x14)
+1:
+	lhu x13, R16_IWDG_STATR(x14)
+	andi x13, x13, IWDG_PVU
+	bnez x13, 1b
+	li x13, IWDG_PR_DIV256
+	sh x13, R16_IWDG_PSCR(x14)
+	li x13, 0xCCCC
+	sh x13, R16_IWDG_CTLR(x14)
+	li x13, 0xAAAA
+	sh x13, R16_IWDG_CTLR(x14)
+	NEXT
+	ENDW IWDG_INIT

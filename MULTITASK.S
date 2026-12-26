@@ -10,6 +10,10 @@
 	lw x15, USER_TOS(x4)
 	lw x18, USER_IP(x4)
 
+	li x14, IWDG_BASE
+	li x13, 0xAAAA
+	sh x13, R16_IWDG_CTLR(x14)
+
 	NEXT
 	ENDW PAUSE
 
