@@ -8,14 +8,12 @@
 	NEXT
 	ENDW FENCE
 
-	DEFW IRQ_ON, "IRQ-ON"
-	li x14, 8
-	csrrs x0, mstatus, x14
+	DEFW MIE_STORE, "MIE!"
+	csrr x14, mstatus
+	andi x13, x15, MSTATUS_MIE
+	andi x14, x14, ~(MSTATUS_MIE)
+	or x14, x14, x13
+	csrw mstatus, x14
+	PPOP x15
 	NEXT
-	ENDW IRQ_ON
-
-	DEFW IRQ_OFF, "IRQ-OFF"
-	li x14, 8
-	csrrc x0, mstatus, x14
-	NEXT
-	ENDW IRQ_OFF
+	ENDW MIE_STORE
