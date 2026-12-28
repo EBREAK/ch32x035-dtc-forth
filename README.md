@@ -63,12 +63,14 @@ Example of editing and running a block in RAM:
 
 ```forth
 BLK-CLEAR
-0 R : BLINK $1F $00 XOR ;
-1 R : RUN BLINK ;
-2 R ( END )
+$0 R ( BLINK LED 1HZ ON PB12 )
+$1 R : LED-INIT GPIO-MODE-PPOUT $2C GPIO-MODE! ;
+$2 R : TASK-LED BEGIN $3E8 DELAY-MS $2C GPIO-OUT@ INVERT $2C GPIO-OUT! AGAIN ;
+$3 R ' TASK-LED XT>ADDR 2+ USER-NEW .
 P
-00 : BLINK $1F $00 XOR ;<remaining bytes are $FF padding>
-01 : RUN BLINK ;<remaining bytes are $FF padding>
+
+00 ( BLINK LED 1HZ ON PB12 )<remaining bytes are $FF padding>
+01 : LED-INIT GPIO-MODE-PPOUT $2C GPIO-MODE! ;<remaining bytes are $FF padding>
 ...
 BLK BLK-SIZE EVAL
 ```
