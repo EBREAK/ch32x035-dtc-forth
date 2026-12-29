@@ -14,6 +14,7 @@
 	andi x14, x14, ~(MSTATUS_MIE)
 	or x14, x14, x13
 	csrw mstatus, x14
+	fence.i
 	PPOP x15
 	NEXT
 	ENDW MIE_STORE
